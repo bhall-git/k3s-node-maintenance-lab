@@ -20,6 +20,16 @@ During the lab I observed:
 
 Although this lab uses a single-node cluster, the concepts are the same ones used during production maintenance windows and Kubernetes upgrades.
 
+- [Overview](#overview)
+- [Lab Environment](#lab-environment)
+- [Architecture](#architecture)
+- [Project Objectives](#project-objectives)
+- [Maintenance Workflow](#maintenance-workflow)
+- [Screenshots](#screenshots)
+- [What I Learned](#what-i-learned)
+- [Skills Demonstrated](#skills-demonstrated)
+- [Future Improvements](#future-improvements)
+
 ---
 
 # Lab Environment
