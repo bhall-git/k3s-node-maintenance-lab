@@ -148,6 +148,71 @@ kubectl delete pod <pod-name>
 ```
 
 The Deployment controller immediately created a replacement Pod to maintain the desired replica count.
+---
+
+# Screenshots
+
+## 1. Cluster Ready
+
+The k3s control-plane node is healthy and ready to schedule workloads.
+
+![Cluster Ready](screenshots/01-cluster-ready.png)
+
+---
+
+## 2. Application Deployment
+
+The Deployment successfully created three NGINX Pods.
+
+![Deployment Running](screenshots/02-deployment-running.png)
+
+---
+
+## 3. Planned Maintenance
+
+The node was cordoned, preventing new Pods from being scheduled.
+
+![Cordon Node](screenshots/03-cordon-node.png)
+
+---
+
+## 4. Pending Pods
+
+After scaling the Deployment to five replicas, the additional Pods remained in the **Pending** state because the only node was unschedulable.
+
+![Pending Pods](screenshots/04-pending-pods.png)
+
+---
+
+## 5. Failed Scheduling Event
+
+The scheduler clearly reports why the Pods cannot be scheduled.
+
+![Failed Scheduling](screenshots/05-failed-scheduling.png)
+
+---
+
+## 6. Node Restored
+
+The node was returned to service using `kubectl uncordon`.
+
+![Node Restored](screenshots/06-uncordon-node.png)
+
+---
+
+## 7. Workloads Recovered
+
+Once scheduling resumed, Kubernetes immediately started the pending Pods.
+
+![All Pods Running](screenshots/07-all-pods-running.png)
+
+---
+
+## 8. Kubernetes Self-Healing
+
+Deleting a running Pod demonstrated Kubernetes' reconciliation loop. The Deployment automatically created a replacement Pod to maintain the desired replica count.
+
+![Self Healing](screenshots/08-self-healing.png)
 
 ---
 
